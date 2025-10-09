@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Login - Agenda telefónica{% endblock %}
+{% block content %}
+    <section class="login">
+        <div class="card">
+            <h2>Iniciar sesión</h2>
+            <section class="grid">
+                <form action="{{ url_for('main.procesar_login') }}" method="post" novalidate>
+                    <div class="flex">
+                        <label>
+                            Correo <input type="email" name="correo" placeholder="Tu correo" required>
+                        </label>
+                        <label>
+                            Contraseña <input type="password" name="contrasena" placeholder="Tu contraseña" required>
+                        </label>
+                        <button type="submit">Ingresar</button>
+                        <p>¿No estás registrado? <a href="{{ url_for('main.registro') }}">Registrate aquí</a></p> 
+                    </div>
+                </form>
+            </section>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,125 @@
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
+from werkzeug.security import generate_password_hash, check_password_hash
+from .models import db, Contacto, Usuario, obtener_contactos_usuario
+
+bp = Blueprint('main', __name__)
+
+@bp.route('/')
+def index():
+    """Página principal"""
+    return render_template('login.html')
+
+@bp.route('/procesar_login', methods=['POST'])
+def procesar_login():
+    # Se rescatan los datos introducidos por el usuario en el formulario
+    correo = request.form.get('correo').strip()
+    contrasena = request.form.get('contrasena').strip()
+    
+    # Buscamos el usuario en la base de datos
+    usuario = db.session.query(Usuario).filter(
+        Usuario.correo == correo and
+        Usuario.contrasena_hash == generate_password_hash(contrasena)
+    ).first()
+    
+    if usuario:
+        if usuario.activo:
+            # Se guarda el ID del usuario en la sesión
+            session['usuario_id_usuario'] = usuario.id_usuario
+            session['usuario_nombre'] = usuario.nombre
+            
+            return redirect(url_for('main.contactos'))
+        else:
+            flash("Este usuario se encuentra inactivo", "error")
+    else:
+        flash("Correo o contraseña incorrectos", "error")
+    
+    return redirect(url_for('main.index'))
+
+@bp.route('/registro')
+def registro():
+    return render_template('registro.html')
+
+@bp.route('/procesar_registro', methods=['POST'])
+def procesar_registro():
+    # Se rescatan los datos introducidos por el usuario en el formulario para crear un usuario
+    nombre = request.form.get('nombre').strip()
+    correo = request.form.get('correo').strip()
+    contrasena = request.form.get('contrasena').strip()
+    confirmar_contrasena = request.form.get('confirmar_contrasena').strip()
+    
+    if not nombre or not correo or not contrasena or not confirmar_contrasena:
+        flash("Favor de llenar todos los campos.", "error")
+        return redirect(url_for('main.registro'))
+
+    # Se crea un objeto de la clase usuario (usando el modelo) si los datos están bien
+    # En la creación del objeto se omiten los datos que se asignan por defecto
+    if contrasena == confirmar_contrasena:
+        contrasena_hash = generate_password_hash(contrasena)
+        nuevo_usuario = Usuario(
+            nombre = nombre,
+            correo = correo,
+            contrasena_hash = contrasena_hash
+        )
+        
+        # Se añade el nuevo usuario a la base de datos con el uso de la sesión
+        db.session.add(nuevo_usuario)
+        db.session.commit()
+    
+        flash("Usuario agregado exitosamente.", "success")
+        return redirect(url_for('main.index'))
+    else:
+        flash("Las contraseñas no coinciden.", "error")
+        return redirect(url_for('main.registro'))
+    
+@bp.route('/contactos')
+def contactos():
+    # Si el usuario no está en la sesión se redirecciona al inicio
+    if 'usuario_id_usuario' not in session:
+        flash("Debes iniciar sesión primero", "error")
+        return redirect(url_for('main.index'))
+    return render_template('contactos.html')
+    
+@bp.route('/agregar_contacto', methods=['POST'])
+def agregar_contacto():
+    if 'usuario_id_usuario' not in session:
+        flash("Debes iniciar sesión primero", "error")
+        return redirect(url_for('main.index'))
+    
+    # Se rescatan los datos introducidos por el usuario en el formulario para crear un nuevo contacto
+    nombre = request.form.get('nombre').strip()
+    telefono = request.form.get('telefono').strip()
+    correo = request.form.get('correo').strip()
+    direccion = request.form.get('direccion').strip()
+    
+    if not nombre or not telefono:
+        flash("El nombre y el número de teléfono son necesarios", "error")
+        return redirect(url_for('main.contactos'))
+    # Se crea un nuevo contacto usando el modelo de la clase contacto
+    else:
+        nuevo_contacto = Contacto(
+            id_usuario = session['usuario_id_usuario'],
+            nombre = nombre,
+            telefono = telefono,
+            correo = correo,
+            direccion = direccion
+        )
+        
+        # Se añade el nuevo contacto a la base de datos
+        db.session.add(nuevo_contacto)
+        db.session.commit()
+        
+        flash("Contacto agregado exitosamente.", "success")
+        return redirect(url_for('main.contactos'))
+
+@bp.route('/obtener_contactos')
+def obtener_contactos():
+    # Se obtienen todos los contactos del usuario ingresado
+    id_usuario = session.get('usuario_id_usuario') 
+    contactos = obtener_contactos_usuario(id_usuario)  
+    return jsonify(contactos)
+
+@bp.route('/logout')
+def logout():
+    # Se limpia la sesión al salir
+    session.clear()
+    return redirect(url_for('main.index'))

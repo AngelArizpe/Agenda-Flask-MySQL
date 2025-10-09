@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Registro - Agenda telefónica{% endblock %}
+{% block content %}
+    <section class="register">
+        <div class="card">
+            <h2>Registro</h2>
+            <form action="{{ url_for('main.procesar_registro') }}" method="post" novalidate>
+                <div class="flex">
+                    <label>
+                        Nombre <input type="text" name="nombre" placeholder="Tu nombre" required>
+                    </label>
+                    <label>
+                        Correo <input type="email" name="correo" placeholder="Tu correo" required>
+                    </label>
+                    <label>
+                        Contraseña <input type="password" name="contrasena" placeholder="Crea una contraseña" required>
+                    </label>
+                    <label>
+                        Confirmar contraseña <input type="password" name="confirmar_contrasena" placeholder="Reescribe tu contraseña para confirmar" required>
+                    </label>
+                    <button type="submit">Registrarse</button>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

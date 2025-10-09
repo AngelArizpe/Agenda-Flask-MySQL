@@ -1,0 +1,65 @@
+# ==========================
+# Entorno de Python
+# ==========================
+venv/
+.env/
+*.pyc
+_pycache_/
+*.pyo
+*.pyd
+*.pdb
+
+# ==========================
+# Archivos de Base de Datos
+# ==========================
+*.db
+*.sqlite3
+instance/
+migrations/
+
+# ==========================
+# Archivos de configuración y logs
+# ==========================
+*.log
+*.pid
+*.bak
+
+# ==========================
+# Archivos del sistema y del editor
+# ==========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Dependencias y entornos externos
+# ==========================
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+bin/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+_pycache_/
+
+# ==========================
+# Archivos temporales o de prueba
+# ==========================
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# ==========================
+# Archivos sensibles
+# ==========================
+config.json
+secrets.json
+*.key
+*.pem

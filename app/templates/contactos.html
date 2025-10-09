@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Contactos - Agenda telefónica{% endblock %}
+{% block content %}
+    <div class="welcome">
+        <h2>Bienvenido usuario</h2>
+    </div>
+    <section class="options">
+        <button onclick="mostrarModal('modal-agregar')">Agregar</button>
+        <button>Mostrar favoritos</button>
+        <a class="logout-btn" href="{{ url_for('main.logout') }}">Cerrar sesión</a>
+    </section>
+    <section id="contacts-list" class="contacts-container">
+    
+    </section>
+
+    <!-- Modal para agregar contactos -->
+    <div id="modal-agregar" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-agregar')">&times;</span>
+            <h2>Agregar contacto</h2>
+            <form action="{{ url_for('main.agregar_contacto') }}" method="post" novalidate> 
+                <div class="flex">
+                    <label>
+                        Nombre <input type="text" name="nombre" placeholder="Nombre" required>
+                    </label>
+                    <label>
+                        Número <input type="text" name="telefono" placeholder="Número" required>
+                    </label>
+                    <label>
+                        Correo <input type="email" name="correo" placeholder="Correo" required>
+                    </label>
+                    <label>
+                        Dirección <input type="text" name="direccion" placeholder="Dirección" required>
+                    </label>
+                    <button type="submit">Agregar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para ver los datos de un contacto -->
+    <div id="modal-ver-contacto" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modal-ver-contacto')">&times;</span>
+            <h2>Nombre del contacto</h2>
+            <form action="{{ url_for('main.agregar_contacto') }}" method="post" novalidate> 
+                <div class="flex">
+                    <label>
+                        Nombre <input type="text" name="nombre" placeholder="Nombre" required>
+                    </label>
+                    <label>
+                        Número <input type="text" name="telefono" placeholder="Número" required>
+                    </label>
+                    <label>
+                        Correo <input type="email" name="correo" placeholder="Correo" required>
+                    </label>
+                    <label>
+                        Dirección <input type="text" name="direccion" placeholder="Dirección" required>
+                    </label>
+                    <div class="contact-options">
+                        <button type="submit" class="btn btn-success">Guardar cambios</button>
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                        <button type="submit">Marcar como favorito</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script defer src="../static/js/script.js"></script>
+{% endblock %}
