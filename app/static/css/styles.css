@@ -204,3 +204,7 @@ button:hover, .button:hover, .logout-btn:hover {
     cursor: pointer;
     margin-left: auto;
 }
+
+#search-input{
+    margin-top: 20px;
+}
