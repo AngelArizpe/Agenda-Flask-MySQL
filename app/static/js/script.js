@@ -15,10 +15,13 @@ function cargarContactos() {
                 const card = document.createElement('div')
                 card.classList.add('contact-card')
 
+
+                const estrella = contacto.favorito == 1 ? ' &#11088;' : '';// verifica si es favorito, si lo es, añade una estrella
                 // Contenido de la tarjeta
-                card.innerHTML = `
+                
+                    card.innerHTML = `
                     <div class="contact-icon"></div>
-                    <h3>${contacto.nombre}</h3>
+                    <h3>${contacto.nombre} 	${estrella}</h3>
                     <p>${contacto.telefono}</p>
                     <button onclick="mostrarModal('modal-ver-contacto')">Ver contacto</button>
                 `
