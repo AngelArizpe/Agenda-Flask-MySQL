@@ -78,7 +78,61 @@ def contactos():
         flash("Debes iniciar sesión primero", "error")
         return redirect(url_for('main.index'))
     return render_template('contactos.html')
+
+@bp.route('/modificar_contacto', methods=['POST'])
+def modificar_contacto():
+    if 'usuario_id_usuario' not in session:
+        flash("Debes iniciar sesión primero", "error")
+        return redirect(url_for('main.index'))
     
+    # Se rescatan los datos introducidos por el usuario en el formulario para modificar un contacto
+    id_contacto = request.form.get('id_contacto')
+    nombre = request.form.get('nombre').strip()
+    telefono = request.form.get('telefono').strip()
+    correo = request.form.get('correo').strip()
+    direccion = request.form.get('direccion').strip()
+    favorito = request.form.get('favorito')
+    
+    if not nombre or not telefono:
+        flash("El nombre y el número de teléfono son necesarios", "error")
+        return redirect(url_for('main.contactos'))
+    else:
+        contacto = Contacto.query.filter_by(id_contacto = id_contacto).first()
+        
+        if contacto:
+            contacto.nombre = nombre
+            contacto.telefono = telefono
+            contacto.correo = correo
+            contacto.direccion = direccion
+            contacto.favorito = int(favorito) if favorito is not None else 0
+            
+            db.session.commit()
+            
+            flash("Contacto modificado exitosamente.", "success")
+        else:
+            flash("No se encontró el contacto.", "error")
+        
+        return redirect(url_for('main.contactos'))
+    
+@bp.route('/eliminar_contacto', methods=['POST'])
+def eliminar_contacto():
+    if 'usuario_id_usuario' not in session:
+        flash("Debes iniciar sesión primero", "error")
+        return redirect(url_for('main.index'))
+    
+    id_contacto = request.form.get('id_contacto')
+    contacto = Contacto.query.filter_by(id_contacto = id_contacto).first()
+    
+    if contacto:
+        db.session.delete(contacto)
+        db.session.commit()
+        
+        flash("Contacto eliminado exitosamente.", "success")
+    else:
+        flash("No se encontró el contacto.", "error")
+    
+    return redirect(url_for('main.contactos'))
+
 @bp.route('/agregar_contacto', methods=['POST'])
 def agregar_contacto():
     if 'usuario_id_usuario' not in session:

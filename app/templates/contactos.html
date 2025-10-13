@@ -43,8 +43,10 @@
         <div class="modal-content">
             <span class="close" onclick="cerrarModal('modal-ver-contacto')">&times;</span>
             <h2>Nombre del contacto</h2>
-            <form action="{{ url_for('main.agregar_contacto') }}" method="post" novalidate> 
+            <form action="{{ url_for('main.modificar_contacto') }}" method="post" novalidate> 
                 <div class="flex">
+                    <!-- Campo oculto para el ID del contacto -->
+                    <input type="hidden" name="id_contacto" id="modal-id-contacto">
                     <label>
                         Nombre <input type="text" name="nombre" placeholder="Nombre" required>
                     </label>
@@ -57,10 +59,11 @@
                     <label>
                         Dirección <input type="text" name="direccion" placeholder="Dirección" required>
                     </label>
+                    <input type="hidden" name="favorito" id="modal-favorito">
                     <div class="contact-options">
                         <button type="submit" class="btn btn-success">Guardar cambios</button>
-                        <button type="submit" class="btn btn-danger">Eliminar</button>
-                        <button type="submit">Marcar como favorito</button>
+                        <button type="submit" class="btn btn-danger" formaction="{{ url_for('main.eliminar_contacto') }}">Eliminar</button>
+                        <button type="button" class="favorito-btn">Marcar como favorito</button>
                     </div>
                 </div>
             </form>
